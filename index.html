@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janagama Sairamana | Data Analyst</title>
+<meta name="description" content="Janagama Sairamana — Data Analyst. SQL, Python, Power BI, dashboards and analytics across retail, finance and entertainment domains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E11;
+    --panel: #12161B;
+    --panel-2: #171C22;
+    --grid: #1E242B;
+    --border: #262D35;
+    --text: #E8EAED;
+    --muted: #8B95A1;
+    --muted-2: #5C6673;
+    --amber: #F2B705;
+    --amber-dim: #8A6B0E;
+    --green: #34D399;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background: var(--amber); color:#0B0E11; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    background: rgba(11,14,17,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+  }
+  .nav-logo{
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-logo .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .nav-links a{ transition: color 0.2s; position:relative; }
+  .nav-links a:hover{ color: var(--amber); }
+  .nav-links .idx{ color: var(--muted-2); margin-right:4px; }
+  .nav-toggle{ display:none; }
+
+  /* ---------- TICKER (signature element) ---------- */
+  .ticker{
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .ticker::before, .ticker::after{
+    content:'';
+    position:absolute; top:0; bottom:0; width:60px; z-index:2;
+  }
+  .ticker::before{ left:0; background: linear-gradient(90deg, var(--panel), transparent); }
+  .ticker::after{ right:0; background: linear-gradient(270deg, var(--panel), transparent); }
+  .ticker-track{
+    display: inline-flex;
+    animation: scroll-left 32s linear infinite;
+  }
+  @keyframes scroll-left{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+  .ticker-item{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 14px 32px;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .ticker-item b{ color: var(--amber); font-weight:600; }
+  .ticker-item .arrow{ color: var(--green); }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 168px 0 96px;
+    position: relative;
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--green);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px; height:1px;
+    background: var(--green);
+  }
+  h1.name{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  h1.name .last{ color: var(--muted-2); }
+  .role-line{
+    font-family: var(--font-mono);
+    font-size: clamp(15px, 2.2vw, 19px);
+    color: var(--amber);
+    margin-bottom: 28px;
+  }
+  .hero-desc{
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16.5px;
+    margin-bottom: 40px;
+  }
+  .hero-desc b{ color: var(--text); font-weight: 600; }
+
+  .hero-actions{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 64px;
+  }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 13px 22px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    display:inline-flex;
+    align-items:center;
+    gap: 9px;
+    transition: all 0.2s ease;
+    background: var(--panel);
+  }
+  .btn:hover{ border-color: var(--amber); color: var(--amber); transform: translateY(-1px); }
+  .btn.primary{
+    background: var(--amber);
+    color: #14110A;
+    border-color: var(--amber);
+    font-weight: 600;
+  }
+  .btn.primary:hover{ background: #ffcb33; color:#14110A; }
+
+  .hero-stats{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .hero-stat{
+    padding: 22px 18px;
+    border-right: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .hero-stat:last-child{ border-right:none; }
+  .hero-stat .num{
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--amber);
+    display:block;
+  }
+  .hero-stat .lbl{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 88px 0; border-bottom: 1px solid var(--border); }
+  .sec-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+  .sec-num{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+  .sec-title{
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 600;
+  }
+  .sec-title .fade{ color: var(--muted-2); }
+  .sec-rule{
+    flex:1;
+    height:1px;
+    background: var(--border);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+  }
+  .about-text p{ color: var(--muted); font-size: 16px; margin-bottom: 16px; }
+  .about-text b{ color: var(--text); font-weight:600; }
+  .edu-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    height: fit-content;
+  }
+  .edu-card .k{ font-family: var(--font-mono); font-size: 11px; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .edu-card .school{ font-family: var(--font-display); font-weight:600; font-size: 17px; margin-bottom: 6px; }
+  .edu-card .deg{ color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .edu-card .yr{ font-family: var(--font-mono); font-size: 12.5px; color: var(--green); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-row{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+  }
+  .exp-row + .exp-row{ border-top: 1px solid var(--border); }
+  .exp-when{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .exp-when .dates{ color: var(--amber); display:block; margin-bottom: 8px; }
+  .exp-title{ font-family: var(--font-display); font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+  .exp-org{ color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
+  .exp-tools{ font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); margin-bottom: 18px; }
+  .exp-tools span{ color: var(--green); }
+  ul.bullets{ list-style: none; }
+  ul.bullets li{
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  ul.bullets li::before{
+    content: '›';
+    position: absolute; left:0; top:0;
+    color: var(--amber);
+    font-family: var(--font-mono);
+  }
+  ul.bullets b{ color: var(--text); font-weight: 600; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .proj-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .proj-card:hover{ border-color: var(--amber-dim); transform: translateY(-3px); }
+  .proj-top{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .proj-date{ font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-2); }
+  .proj-link{
+    width: 30px; height:30px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+    flex-shrink:0;
+  }
+  .proj-link:hover{ border-color: var(--amber); background: rgba(242,183,5,0.08); }
+  .proj-link svg{ width:14px; height:14px; }
+  .proj-title{ font-family: var(--font-display); font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+  .proj-stack{ font-family: var(--font-mono); font-size: 11.5px; color: var(--green); margin-bottom: 16px; }
+  .proj-card ul.bullets{ margin-bottom: 0; }
+  .proj-card ul.bullets li{ font-size: 14px; }
+
+  /* ---------- PORTM (position of responsibility) ---------- */
+  .portm{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+  }
+  .portm-head{ display:flex; justify-content: space-between; flex-wrap:wrap; gap: 8px; margin-bottom: 18px; }
+  .portm-role{ font-family: var(--font-display); font-size: 19px; font-weight:600; }
+  .portm-org{ color: var(--muted); font-size: 14px; }
+  .portm-yr{ font-family: var(--font-mono); font-size: 12.5px; color: var(--amber); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-group{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px;
+  }
+  .skill-group .k{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .tag-row{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .tag:hover{ border-color: var(--amber); color: var(--amber); }
+
+  /* ---------- CERTS ---------- */
+  .cert-list{ display:flex; flex-direction: column; }
+  .cert-row{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .cert-row:last-child{ border-bottom: none; }
+  .cert-name{ font-weight: 600; font-size: 15px; }
+  .cert-org{ color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+  .cert-date{ font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); white-space: nowrap; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding: 96px 0 48px; text-align:center; }
+  .contact-title{
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .contact-sub{ color: var(--muted); margin-bottom: 40px; }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 72px;
+  }
+  .foot-bottom{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-2);
+    display:flex;
+    justify-content: space-between;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---------- reveal animation ---------- */
+  .reveal{ opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 760px){
+    .nav-links{ display:none; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .hero-stats{ grid-template-columns: repeat(2, 1fr); }
+    .hero-stat:nth-child(2){ border-right:none; }
+    .exp-row{ grid-template-columns: 1fr; gap: 10px; }
+    .proj-grid{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .wrap{ padding: 0 20px; }
+    header.hero{ padding-top: 140px; }
+    .foot-bottom{ flex-direction: column; gap: 8px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo"><span class="dot"></span>J. SAIRAMANA</a>
+    <div class="nav-links">
+      <a href="#about"><span class="idx">01</span>About</a>
+      <a href="#experience"><span class="idx">02</span>Experience</a>
+      <a href="#projects"><span class="idx">03</span>Projects</a>
+      <a href="#skills"><span class="idx">04</span>Skills</a>
+      <a href="#contact"><span class="idx">05</span>Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div id="top"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal">Available for data analyst roles</div>
+    <h1 class="name reveal">Janagama <span class="last">Sairamana</span></h1>
+    <div class="role-line reveal">$ whoami &nbsp;→&nbsp; Data Analyst // SQL · Python · Power BI</div>
+    <p class="hero-desc reveal">
+      I turn messy spreadsheets into decisions. <b>End-to-end analytics</b> across retail, finance and
+      entertainment — extraction, cleaning, and dashboards that stakeholders actually act on.
+      <b>12,000+ records</b> analysed so far, with a habit of shipping insight, not just charts.
+    </p>
+    <div class="hero-actions reveal">
+      <a class="btn primary" href="mailto:sairamana88@gmail.com">✉ Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/sairamana-janagama-1852ab286/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/sairamanaj" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="tel:+918982763633">+91 89827 63633</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="hero-stat"><span class="num">30%</span><span class="lbl">faster data pipelines</span></div>
+      <div class="hero-stat"><span class="num">50K+</span><span class="lbl">rows processed</span></div>
+      <div class="hero-stat"><span class="num">95%</span><span class="lbl">stakeholder satisfaction</span></div>
+      <div class="hero-stat"><span class="num">4</span><span class="lbl">business domains</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About <span class="fade">/ Education</span></h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a results-driven <b>Data Analyst</b> who's happiest when a dataset is at its messiest —
+          nulls everywhere, mismatched formats, three different date styles in one column. I've delivered
+          <b>multiple end-to-end analytics projects</b> across retail, finance and entertainment,
+          consistently pairing <b>data extraction and preprocessing</b> with clear cross-functional
+          communication.
+        </p>
+        <p>
+          My edge is turning raw numbers into <b>actionable business intelligence</b>: querying with SQL,
+          modelling in Power BI, and — increasingly — using <b>LLMs</b> to speed up exploratory analysis
+          and reporting without losing rigor. Sharp attention to detail, but always with the business
+          question in view.
+        </p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="k">Education</div>
+        <div class="school">Maulana Azad National Institute of Technology, Bhopal</div>
+        <div class="deg">B.Tech, Electronics &amp; Communication Engineering</div>
+        <div class="yr">2022 — 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Work <span class="fade">Experience</span></h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-when">
+        <span class="dates">Sep 2025 — Oct 2025</span>
+        Remote
+      </div>
+      <div>
+        <div class="exp-title">Data Analyst Intern</div>
+        <div class="exp-org">AICTE + Edunet Foundation &amp; VOIS for Tech</div>
+        <div class="exp-tools">Tools → <span>Python</span> · <span>Pandas</span> · <span>LLMs</span></div>
+        <ul class="bullets">
+          <li>Boosted <b>data processing efficiency by 30%</b> building end-to-end pipelines across <b>4 business domains</b>, handling extraction and preprocessing on <b>50,000+ rows</b>.</li>
+          <li>Cut manual insight generation time by <b>40%</b> and accelerated reporting by two days by integrating <b>Large Language Models</b> into EDA workflows through cross-functional collaboration with mentors and domain leads.</li>
+          <li>Delivered <b>5+ mentor-approved analytical reports</b> with meticulous attention to detail, linking findings to strategic business actions and achieving a <b>95% stakeholder satisfaction rate</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Selected <span class="fade">Projects</span></h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-date">FEB 2026</span>
+          <a class="proj-link" href="https://github.com/sairamanaj/Retail_Customer_Behavior_Analysis" target="_blank" rel="noopener" aria-label="View Retail Customer Behaviour Analysis on GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.35c.85 0 1.71.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          </a>
+        </div>
+        <div class="proj-title">Retail Customer Behaviour Analysis</div>
+        <div class="proj-stack">Python · Pandas · SQL · MySQL · Power BI</div>
+        <ul class="bullets">
+          <li>Built an end-to-end pipeline with extraction and preprocessing of <b>3,900+ retail records</b> and <b>100% null-value elimination</b>; wrote <b>10+ SQL queries</b> to identify key customer segments and peak purchase periods.</li>
+          <li>Delivered a <b>Power BI dashboard</b> with dynamic filters across subscription status, gender, and product categories, surfacing <b>3 behavioural insights</b> that shaped stocking and promotional targeting.</li>
+        </ul>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-date">MAY 2026</span>
+          <a class="proj-link" href="https://github.com/sairamanaj/Banking-Risk-Loan-Analytics-Dashboard" target="_blank" rel="noopener" aria-label="View Bank Loan Risk and Client Analytics Dashboard on GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.35c.85 0 1.71.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          </a>
+        </div>
+        <div class="proj-title">Bank Loan Risk &amp; Client Analytics Dashboard</div>
+        <div class="proj-stack">Power BI · Excel · Data Analysis</div>
+        <ul class="bullets">
+          <li>Built an interactive Power BI dashboard by transforming and modelling banking data for <b>2,940 clients</b>, enabling analysis of loan portfolios, deposits, repayment behaviour, and risk profiles.</li>
+          <li>Designed drill-down KPIs and segment-wise dashboards isolating <b>high-risk borrowers</b> across Private Banking clients, improving credit risk visibility by <b>25%</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="responsibility">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Position of <span class="fade">Responsibility</span></h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="portm reveal">
+      <div class="portm-head">
+        <div>
+          <div class="portm-role">Head, Hostel Student Council · Member, Student Council</div>
+          <div class="portm-org">Student Council, NIT Bhopal</div>
+        </div>
+        <div class="portm-yr">2024 — 2026</div>
+      </div>
+      <ul class="bullets">
+        <li>Organised and executed <b>8+ cultural and technical events</b> in collaboration with multiple college societies, strengthening ties between students, faculty, and administration.</li>
+        <li>Managed end-to-end hostel operations for <b>450–500 residents</b> as Head, overseeing an <b>₹1.5 Crore annual mess budget</b> with expense tracking systems that improved cost visibility by <b>40%</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Skills <span class="fade">&amp; Tools</span></h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="k">Languages &amp; Querying</div>
+        <div class="tag-row">
+          <span class="tag">SQL</span><span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="k">Analytics &amp; BI Tools</div>
+        <div class="tag-row">
+          <span class="tag">MySQL</span><span class="tag">MS Excel</span><span class="tag">Power BI</span>
+          <span class="tag">DAX</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span><span class="tag">Jupyter Notebook</span><span class="tag">PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="k">Technical Skills</div>
+        <div class="tag-row">
+          <span class="tag">Data Extraction</span><span class="tag">Preprocessing</span><span class="tag">Data Cleaning</span>
+          <span class="tag">EDA</span><span class="tag">ETL</span><span class="tag">KPI Dashboards</span>
+          <span class="tag">LLMs</span><span class="tag">Business Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Certifications</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">VOIS for Tech — Conversational Data Analysis with LLMs</div>
+          <div class="cert-org">AICTE + Edunet Foundation &amp; Vodafone Idea Foundation</div>
+        </div>
+        <div class="cert-date">SEP – OCT 2025</div>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Data Visualisation</div>
+          <div class="cert-org">VOIS, Vodafone Idea Foundation</div>
+        </div>
+        <div class="cert-date">SEP 2025</div>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Getting Started with Basics of Python</div>
+          <div class="cert-org">VOIS, Vodafone Idea Foundation</div>
+        </div>
+        <div class="cert-date">SEP 2025</div>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Artificial Intelligence (IBM SkillsBuild)</div>
+          <div class="cert-org">Edunet Foundation</div>
+        </div>
+        <div class="cert-date">JUL 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title reveal">Let's talk data.</div>
+    <p class="contact-sub reveal">Open to Data Analyst roles — reach out any way that works for you.</p>
+    <div class="contact-links reveal">
+      <a class="btn primary" href="mailto:sairamana88@gmail.com">✉ sairamana88@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/sairamana-janagama-1852ab286/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/sairamanaj" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="tel:+918982763633">+91 89827 63633</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Janagama Sairamana</span>
+      <span>Built with HTML, CSS &amp; a bit of SQL brain</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Build ticker content twice for seamless loop
+  const stats = [
+    ["12,000+", "records analysed across projects"],
+    ["30%", "data processing efficiency gained"],
+    ["95%", "stakeholder satisfaction rate"],
+    ["50,000+", "rows processed in pipelines"],
+    ["4", "business domains covered"],
+    ["25%", "credit risk visibility improved"],
+    ["₹1.5Cr", "annual budget managed"],
+    ["100%", "null-value elimination on key project"]
+  ];
+  const track = document.getElementById('tickerTrack');
+  function buildTicker(){
+    let html = '';
+    for(let rep=0; rep<2; rep++){
+      stats.forEach(([num, lbl]) => {
+        html += `<span class="ticker-item"><span class="arrow">▲</span><b>${num}</b> ${lbl}</span>`;
+      });
+    }
+    track.innerHTML = html;
+  }
+  buildTicker();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
